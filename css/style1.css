@@ -1,0 +1,133 @@
+body {
+    background-image: url("./bgfd.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: #f6efe0;
+}
+
+.page-frame {
+    padding-left: 350px;
+    padding-right: 350px;
+}
+
+body {
+    background-color: #f6efe0;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("./bgfd.png") center / cover no-repeat;
+}
+
+
+.page-frame {
+    padding-inline: 0.75rem;
+}
+
+@media (min-width: 992px) {
+    .page-frame {
+        padding-inline: 10vw;
+    }
+}
+
+@media (min-width: 1400px) {
+    .page-frame {
+        padding-inline: 18vw;
+    }
+}
+
+
+html {
+    scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+.navbar-plant {
+    background-color: #f6efe0de;
+    background-image: linear-gradient(to top, #f6efe0b0, #fab74465);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.brand-logo {
+    height: 3rem;
+    width: auto;
+}
+
+.navbar-plant .nav-link {
+    color: #bf3a0c;
+}
+
+.hov {
+    border-radius: 13px;
+    border: 1px solid transparent;
+}
+
+.hov:hover {
+    background-color: #bf390c70;
+}
+
+/* orange text on an orange hover had too little contrast */
+.navbar-plant .hov:hover .nav-link {
+    color: #4e1208;
+}
+
+.btn-plant {
+    background-color: #bf3a0c;
+    color: #f6efe0;
+}
+
+.btn-plant:hover,
+.btn-plant:focus {
+    background-color: #821f06;
+    color: #f6efe0;
+}
+
+
+.panel {
+    background-color: bisque;
+}
+
+.fig {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+    .fig {
+        width: 75%;
+    }
+}
+
+.video-frame {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 4px solid #4e1208;
+}
+
+.link-plant {
+    color: #bf3a0c;
+}
+
+.hov {
+    border-radius: 13px;
+    border: 1px groove #bf390c00;
+}
+
+.hov:hover {
+    background-color: #bf390c70;
+}

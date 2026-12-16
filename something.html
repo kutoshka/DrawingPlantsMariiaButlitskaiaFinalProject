@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#bf3a0c">
+    <title>Plant Drawing Tutorial - home</title>
+    <title>Ornament</title>
+</head>
+
+<body class="font-monospace" style="    margin: 0;
+    padding: 24px;
+    background: #f6efe0;
+    color: #4E1208">
+    <nav class="navbar  navbar-expand-md navbar-light" style="background-color: #f6efe0de;">
+        <div class="container-xxl">
+            <a href="home.html#intro" class="navbar-brand fs-3">
+                <!--<span> Drawing Plants </span>-->
+                <img src="./assets/icon.svg" alt="Drawing Plants" class="img-fluid mx-auto d-block" width="70%"
+                    height="70%">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end align-content-center" id="main-nav">
+                <ul class="navbar-nav">
+                    <li class="nav-item ms-2 me-2 hov">
+                        <a class="nav-link fs-5" style="color: #bf3a0c;" href="home.html#tools">Get Ready</a>
+                    </li>
+                    <li class="nav-item ms-2 me-2 hov">
+                        <a class="nav-link fs-5" style="color: #bf3a0c;" href="home.html#tut">Tutorial</a>
+                    </li>
+                    <li class="nav-item ms-2 me-2 d-md-inline hov ">
+                        <a class="btn fs-5" style="background-color: #bf3a0c; color:#f6efe0" href="something.html">Draw
+                            a Frame</a>
+                    </li>
+                    <li class="nav-item fs-5 ms-2 me-2 hov">
+                        <a class="nav-link" style="color: #bf3a0c;" href="home.html#tips">Tips</a>
+                    </li>
+
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="app">
+        <section class="editor">
+            <h2>element</h2>
+            <div id="partTabs" class="row"></div>
+            <p id="hint" class="hint"></p>
+            <div id="boxOC" class="boxOfCanvases"></div>
+
+            <h2>layers of the element</h2>
+            <div class="row"><button id="newLayer">new layer</button></div>
+            <div id="layerList"></div>
+
+            <h2>brush</h2>
+            <div id="brushPalette" class="palette"></div>
+            <div class="row">
+                <label>weight <input type="range" id="width" min="1" max="20" value="3"> <output
+                        id="widthOut">3</output></label>
+            </div>
+            <div class="row">
+                <button id="eraser">eraser</button>
+                <button id="clear">clear layer</button>
+            </div>
+        </section>
+
+        <section class="preview">
+            <h2>frame</h2>
+            <div class="row">
+                <label>horizontal repetition
+                    <input type="range" id="nH" min="1" max="3" value="1"> <output id="nHOut">1</output></label>
+            </div>
+            <div class="row">
+                <label>vertical repetition
+                    <input type="range" id="nV" min="1" max="3" value="1"> <output id="nVOut">1</output></label>
+            </div>
+
+            <h3>BG</h3>
+            <div id="bgPalette" class="palette"></div>
+
+            <div class="frameWrap"><canvas id="frame"></canvas></div>
+            <button id="download">download png</button>
+        </section>
+
+    </div>
+    <script src="./draw.js"></script>
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./sw.js");
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,151 @@
+body {
+    margin: 0;
+    padding: 24px;
+    background: #f6efe0;
+    color: #4E1208;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.hov {
+    border-radius: 13px;
+    border: 1px groove #bf390c00;
+}
+
+.hov:hover {
+    background-color: #bf390c70;
+}
+
+h2,
+h3 {
+    margin: 16px 0 8px;
+}
+
+.app {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+}
+
+.editor {
+    width: 260px;
+}
+
+.preview {
+    flex: 1;
+    min-width: 320px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0;
+    align-items: center;
+}
+
+.hint {
+    font-size: 14px;
+    min-height: 60px;
+    margin: 6px 0;
+}
+
+button {
+    font: inherit;
+    padding: 4px 10px;
+    border: 1px solid #532A08;
+    background: #fff8ea;
+    color: #532A08;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button.active {
+    background: #532A08;
+    color: #fff8ea;
+}
+
+
+.boxOfCanvases {
+    border: 1px solid #532A08;
+    width: fit-content;
+    background: #fff;
+}
+
+
+.partBox {
+    position: relative;
+
+    touch-action: none;
+
+    cursor: crosshair;
+}
+
+.partBox canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+}
+
+
+#layerList {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.layerRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.layerRow button {
+    flex: 1;
+    text-align: left;
+}
+
+
+.palette {
+    display: grid;
+    grid-template-columns: repeat(10, 22px);
+    gap: 4px;
+}
+
+.swatch {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, .35);
+    border-radius: 3px;
+}
+
+.swatch.active {
+    outline: 2px solid #4E1208;
+    outline-offset: 1px;
+}
+
+.swatch.none {
+    font-size: 10px;
+    background: #fff;
+}
+
+.frameWrap {
+    margin: 12px 0;
+    padding: 8px;
+    border: 1px solid #532A08;
+    background-image:
+        linear-gradient(45deg, #e8dfc9 25%, transparent 25%, transparent 75%, #e8dfc9 75%),
+        linear-gradient(45deg, #e8dfc9 25%, transparent 25%, transparent 75%, #e8dfc9 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+}
+
+#frame {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
