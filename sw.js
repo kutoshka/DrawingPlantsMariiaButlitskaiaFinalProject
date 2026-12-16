@@ -31,15 +31,15 @@ const ASSETS = [
 self.addEventListener("install", function (event) {
     event.waitUntil(
         caches.open(CACHE).then(function (cache) {
-
             return Promise.all(ASSETS.map(function (url) {
-                return cache.add(url).catch(function () {
-                    console.warn("[sw] could not cache:", url);
+                return cache.add(url).catch(function (err) {
+                    console.warn("[sw] could not cache:", url, err);
                 });
             }));
+        }).then(function () {
+            return self.skipWaiting();
         })
     );
-    self.skipWaiting();
 });
 
 self.addEventListener("activate", function (event) {
@@ -50,7 +50,9 @@ self.addEventListener("activate", function (event) {
                     .filter(function (name) { return name !== CACHE; })
                     .map(function (name) { return caches.delete(name); })
             );
-        }).then(function () { return self.clients.claim(); })
+        }).then(function () {
+            return self.clients.claim();
+        })
     );
 });
 
@@ -62,10 +64,20 @@ self.addEventListener("fetch", function (event) {
             if (cached) return cached;
 
             return fetch(event.request).catch(function () {
-
                 if (event.request.mode === "navigate") {
-                    return caches.match("./index.html");
+                    return caches.match("./index.html").then(function (indexResponse) {
+                        return indexResponse || new Response("Offline", {
+                            status: 503,
+                            statusText: "Service Unavailable",
+                            headers: { "Content-Type": "text/plain" }
+                        });
+                    });
                 }
+
+                return new Response("", {
+                    status: 503,
+                    statusText: "Service Unavailable"
+                });
             });
         })
     );
