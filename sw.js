@@ -5,7 +5,7 @@ const CACHE = "drawing-plants-" + VERSION;
 
 const ASSETS = [
     "./",
-    "./home.html",
+    "./index.html",
     "./something.html",
     "./css/style1.css",
     "./css/style.css",
